@@ -28,4 +28,4 @@ Tests : `npm test`.
 
 - chess.js 1.4.0, licence BSD-2-Clause.
 - Stockfish.js 19.0.2 (lite, un seul thread), licence GPL-3.0, source : https://github.com/nmrugg/stockfish.js
-- Pièces : Cburnett et Rfc1394, CC BY-SA 3.0, via cm-chessboard.
+- Pièces : Cburnett et Rfc1394, CC BY-SA 3.0, via cm-chessboard. Les icônes `icone-*.png` en sont dérivées, sous la même licence.
