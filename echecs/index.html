@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach d'échecs</title>
+<meta name="description" content="Analyse tes parties chess.com et construit un entraînement sur mesure.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23285943'/><path d='M0 0h4v4H0zM4 4h4v4H4z' fill='%23e9e4d2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="entete">
+  <h1>Coach d'échecs</h1>
+  <nav id="onglets" aria-label="Sections" hidden>
+    <button data-vue="bilan">Bilan</button>
+    <button data-vue="exercices">Exercices</button>
+    <button data-vue="plan">Plan</button>
+    <button data-vue="parties">Parties</button>
+  </nav>
+  <button id="nouvelle" class="discret" hidden>Nouvelle analyse</button>
+</header>
+<main id="vue" tabindex="-1"></main>
+<noscript>Cette application a besoin de JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

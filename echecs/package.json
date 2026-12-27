@@ -1,0 +1,9 @@
+{
+  "name": "coach-echecs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serveur.js",
+    "test": "node --test"
+  }
+}
