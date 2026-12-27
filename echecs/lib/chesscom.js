@@ -3,11 +3,16 @@ const BASE = 'https://api.chess.com/pub/player/';
 
 async function lireJSON(url, signal) {
   let rep;
-  try {
-    rep = await fetch(url, { signal });
-  } catch (e) {
-    if (e.name === 'AbortError') throw e;
-    throw new Error('Impossible de joindre chess.com. Vérifie ta connexion, ou importe un fichier PGN.');
+  // Le pare-feu de chess.com refuse parfois une requête isolée : on retente une seule fois, après une pause.
+  for (let essai = 0; !rep; essai++) {
+    try {
+      rep = await fetch(url, { signal });
+    } catch (e) {
+      if (e.name === 'AbortError') throw e;
+      if (essai) throw new Error('chess.com ne répond pas ou refuse la requête. Vérifie ta connexion, réessaie dans une minute, ou importe un fichier PGN.');
+      await new Promise(ok => setTimeout(ok, 2000));
+      signal?.throwIfAborted();
+    }
   }
   if (rep.status === 404) throw new Error('Ce pseudo est introuvable sur chess.com.');
   if (rep.status === 429) throw new Error('chess.com limite les requêtes. Réessaie dans une minute.');
